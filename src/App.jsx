@@ -9,10 +9,7 @@ import Setup from "./Setup.jsx";
 import MonthView from "./MonthView.jsx";
 import Todo from "./ToDo.jsx";
 
-import {
-  DEFAULT_DAILY_NAMES,
-  DEFAULT_WEEKLY_ITEMS,
-} from "./activityConfig";
+import { DEFAULT_DAILY_NAMES, DEFAULT_WEEKLY_ITEMS } from "./activityConfig";
 
 const THEME_CLASSES = ["theme-light", "theme-dark", "theme-purple"];
 
@@ -24,9 +21,7 @@ function applyThemeClass(theme) {
 export default function App() {
   const [activities, setActivities] = useState({ daily: [], weekly: [] });
   const [history, setHistory] = useState({});
-  const [currentDate, setCurrentDate] = useState(
-  new Date().toLocaleDateString("en-CA")
-);
+  const [currentDate, setCurrentDate] = useState(new Date().toLocaleDateString("en-CA"));
   const [theme, setTheme] = useState("purple");
   const [initialized, setInitialized] = useState(false);
 
@@ -45,15 +40,9 @@ export default function App() {
     setTheme(savedTheme);
     applyThemeClass(savedTheme);
 
-    const normalizeDaily = (arr) =>
-      (arr || [])
-        .map((x) => (typeof x === "string" ? x : x?.name))
-        .filter(Boolean);
+    const normalizeDaily = (arr) => (arr || []).map((x) => (typeof x === "string" ? x : x?.name)).filter(Boolean);
 
-    const normalizeWeekly = (arr) =>
-      (arr || [])
-        .map((w) => (w?.name ? { name: w.name, days: w.days || [] } : null))
-        .filter(Boolean);
+    const normalizeWeekly = (arr) => (arr || []).map((w) => (w?.name ? { name: w.name, days: w.days || [] } : null)).filter(Boolean);
 
     const saved = localStorage.getItem("activities");
     let loaded;
@@ -133,8 +122,7 @@ export default function App() {
     localStorage.setItem("theme", next);
   };
 
-  const themeLabel =
-    theme === "light" ? "☀ Light" : theme === "dark" ? "🌙 Dark" : "💜 Purple";
+  const themeLabel = theme === "light" ? "☀ Light" : theme === "dark" ? "🌙 Dark" : "💜 Purple";
 
   // -----------------------------
   // EXPORT / IMPORT
@@ -185,27 +173,25 @@ export default function App() {
         <div className="header-top">
           <div>
             <h1>Activity Tracker</h1>
-            <p className="muted">
-              Track your daily & weekly activities with a clean minimal UI.
-            </p>
+            <p className="muted">Track your daily & weekly activities with a clean minimal UI.</p>
           </div>
 
           <div className="header-right">
             <button className="btn-small ghost" onClick={toggleTheme}>
               {themeLabel}
             </button>
+
             <button className="btn-small" onClick={exportBackup}>
               ⬇ Export
             </button>
+
             <label className="btn-small import-btn">
               ⬆ Import
-              <input
-                hidden
-                type="file"
-                accept="application/json"
-                onChange={importBackup}
-              />
+              <input hidden type="file" accept="application/json" onChange={importBackup} />
             </label>
+            <a className="btn-small ghost download-app-btn" href="https://drive.google.com/uc?export=download&id=10sxc1d2N8SOtxWbyVmcp81dVMzpjySmC" target="_blank" rel="noopener noreferrer">
+              📱 Download App
+            </a>
           </div>
         </div>
 
@@ -218,49 +204,12 @@ export default function App() {
         <Routes>
           <Route
             path="/tracker"
-            element={
-              <Tracker
-                activities={activities}
-                history={history}
-                currentDate={currentDate}
-                setCurrentDate={setCurrentDate}
-                updateDayStatus={updateDayStatus}
-                customMeta={customMeta}
-              />
-            }
+            element={<Tracker activities={activities} history={history} currentDate={currentDate} setCurrentDate={setCurrentDate} updateDayStatus={updateDayStatus} customMeta={customMeta} />}
           />
           <Route path="/todo" element={<Todo />} />
-          <Route
-            path="/dashboard"
-            element={
-              <Dashboard
-                activities={activities}
-                history={history}
-                customMeta={customMeta}
-              />
-            }
-          />
-          <Route
-            path="/setup"
-            element={
-              <Setup
-                activities={activities}
-                setActivities={setActivities}
-                customMeta={customMeta}
-                setCustomMeta={setCustomMeta}
-              />
-            }
-          />
-          <Route
-            path="/month-view"
-            element={
-              <MonthView
-                activities={activities}
-                history={history}
-                customMeta={customMeta}
-              />
-            }
-          />
+          <Route path="/dashboard" element={<Dashboard activities={activities} history={history} customMeta={customMeta} />} />
+          <Route path="/setup" element={<Setup activities={activities} setActivities={setActivities} customMeta={customMeta} setCustomMeta={setCustomMeta} />} />
+          <Route path="/month-view" element={<MonthView activities={activities} history={history} customMeta={customMeta} />} />
           <Route path="*" element={<Navigate to="/tracker" replace />} />
         </Routes>
       </main>

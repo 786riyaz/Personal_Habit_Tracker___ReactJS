@@ -1149,3 +1149,10 @@ body.theme-purple .time-pill {
   padding: 6px 0;
 }
 
+.download-app-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
