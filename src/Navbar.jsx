@@ -6,7 +6,7 @@ export default function Navbar() {
   return (
     <nav className="top-nav">
       <NavLink
-        to="/tracker"
+        to="/"
         className={({ isActive }) => (isActive ? "active" : "")}
       >
         Tracker

@@ -203,14 +203,14 @@ export default function App() {
       <main className="layout">
         <Routes>
           <Route
-            path="/tracker"
+            path="/"
             element={<Tracker activities={activities} history={history} currentDate={currentDate} setCurrentDate={setCurrentDate} updateDayStatus={updateDayStatus} customMeta={customMeta} />}
           />
           <Route path="/todo" element={<Todo />} />
           <Route path="/dashboard" element={<Dashboard activities={activities} history={history} customMeta={customMeta} />} />
           <Route path="/setup" element={<Setup activities={activities} setActivities={setActivities} customMeta={customMeta} setCustomMeta={setCustomMeta} />} />
           <Route path="/month-view" element={<MonthView activities={activities} history={history} customMeta={customMeta} />} />
-          <Route path="*" element={<Navigate to="/tracker" replace />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
     </div>
